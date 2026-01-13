@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sumit Raj | Portfolio</title>
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- AOS Animation Styles -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script defer>
+      window.addEventListener("DOMContentLoaded", () => {
+        AOS.init({
+          once: true, // Animations occur only once
+          duration: 800, // Duration of animation
+          easing: "ease-in-out", // Easing style
+        });
+      });
+    </script>
+
+    <!-- Responsive Enhancements -->
+    <style>
+      /* Contact section basic spacing */
+      #contact {
+        padding: 3rem 1rem;
+        text-align: center;
+      }
+
+      #contact h2 {
+        margin-bottom: 2rem;
+      }
+      @media (max-width: 600px) {
+        #contact .contact-container {
+          gap: 0.7rem;
+        }
+      }
+      /* Container: responsive cards */
+      #contact .contact-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      /* Har contact item = small card */
+      #contact .contact-item {
+        flex: 1 1 260px; /* responsive width */
+        max-width: 320px;
+        padding: 1rem 1.2rem;
+        border-radius: 10px;
+        background: rgba(
+          255,
+          255,
+          255,
+          0.03
+        ); /* light glass effect, change if needed */
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin: 0 auto;
+      }
+
+      /* Icon styling */
+      #contact .contact-item i {
+        font-size: 1.4rem;
+        min-width: 24px;
+      }
+
+      /* Text / links */
+      #contact .contact-item a,
+      #contact .contact-item p {
+        margin: 0;
+        font-size: 0.95rem;
+        text-align: left;
+        word-break: break-word;
+      }
+
+      #contact .contact-item a {
+        text-decoration: none;
+        /* color: inherit;  // ya apni theme color */
+      }
+
+      /* Mobile tweaks */
+      @media (max-width: 600px) {
+        #contact .contact-item {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero-section {
+          flex-direction: column;
+          padding: 2rem 1rem;
+          text-align: center;
+        }
+        .hero-content img {
+          width: 150px;
+          height: 150px;
+          margin-top: 1rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .project,
+        .education-item,
+        .skill-box {
+          margin: 1rem 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        h1,
+        h2,
+        h3 {
+          font-size: 1.2rem;
+        }
+        .cta,
+        .resume-btn {
+          font-size: 0.9rem;
+          padding: 0.6rem 1rem;
+        }
+        .hero-content {
+          padding: 1rem;
+        }
+        .social-icons {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">SJ</div>
+
+      <!-- Hamburger (visible only on mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="theme-toggle">
+        <label class="switch">
+          <input type="checkbox" id="toggle-mode" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </nav>
+
+    <!-- Fullscreen Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-container">
+        <!-- Left: Text -->
+        <div class="hero-text" data-aos="fade-right">
+          <h1>Hello, I am <span>Sumit Raj</span></h1>
+          <p>DevOps Engineer | Cloud & AWS Engineer | Cyber Security Analyst</p>
+
+          <div class="buttons">
+            <a href="#about" class="cta">Explore Portfolio</a>
+            <a href="./Sumit Raj Resume.pdf" download class="cta resume-btn"
+              >Download Resume</a
+            >
+            <a href="./Sumit Raj Resume.pdf" target="_blank" class="cta"
+              >View Resume</a
+            >
+          </div>
+
+          <div class="social-icons">
+            <a href="https://github.com/sumitraj8930" target="_blank"
+              ><i class="fab fa-github"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/sumit-raj-ss8930/"
+              target="_blank"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+            <a href="mailto:sumitraj0157@gmail.com" target="_blank"
+              ><i class="fas fa-envelope"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Right: Image -->
+        <div class="hero-photo">
+          <img src="./sumit-photo.jpeg" alt="Profile photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" data-aos="fade-up">
+      <h2 id="about" data-aos="zoom-in">About Me</h2>
+      <p data-aos="fade-up" data-aos-delay="200">
+        I’m Sumit Raj, a B.Tech Computer Science student at Lakshmi Narain
+        College of Technology & Science, with a strong focus on DevOps, Cloud
+        Computing, and Cyber Security. I enjoy working on real-world
+        infrastructure and security challenges, building scalable, automated,
+        and production-ready systems with practical impact. I have hands-on
+        experience in CI/CD pipeline development, containerization, and cloud
+        deployments, working extensively with Docker, Kubernetes, GitHub
+        Actions, Terraform, and AWS services such as EC2, EKS, IAM, S3, and
+        CloudWatch. I have built and deployed an end-to-end AWS EKS CI/CD
+        pipeline, ensuring scalability, high availability, and secure access
+        control. Alongside DevOps and cloud engineering, I have professional
+        experience as a Cyber Security Analyst Intern, where I worked on network
+        traffic analysis, vulnerability assessment, and web application security
+        testing using tools like Wireshark, Burp Suite, Nmap, Metasploit, and
+        Nikto. I also work with Python, Machine Learning libraries, and
+        automation, supported by strong fundamentals in Object-Oriented
+        Programming and core computer science concepts. I enjoy building
+        end-to-end solutions — from security analysis and backend automation to
+        deployment, monitoring, and system optimization.
+      </p>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2 data-aos="fade-right">Education</h2>
+
+      <div class="education-item" data-aos="fade-up" data-aos-delay="100">
+        <h3>B.Tech in Computer Science Engineering</h3>
+        <p>Lakshmi Narain College of Technology & Science, Bhopal</p>
+        <p>2022 – 2026 | CGPA: 7.25</p>
+      </div>
+
+      <div class="education-item" data-aos="fade-up" data-aos-delay="200">
+        <h3>Class XII – CBSE Board</h3>
+        <p>Saraswati Vidya Mandir, Bokaro, Jharkhand</p>
+        <p>2021 – 2022 | 74.6%</p>
+      </div>
+
+      <div class="education-item" data-aos="fade-up" data-aos-delay="300">
+        <h3>Class X – CBSE Board</h3>
+        <p>Saraswati Vidya Mandir, Bokaro, Jharkhand</p>
+        <p>2019 – 2020 | 74.2%</p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" data-aos="fade-up">
+      <h2>My Skills</h2>
+
+      <div class="skills-boxes">
+        <!-- Python -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+            alt="Python"
+          />
+          <h3>Python</h3>
+          <p>
+            Scripting, automation, NLP-based applications, and task automation.
+          </p>
+        </div>
+
+        <!-- Machine Learning -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png"
+            alt="Machine Learning"
+          />
+          <h3>Machine Learning</h3>
+          <p>Supervised & unsupervised learning with real-world datasets.</p>
+        </div>
+
+        <!-- Data Science Libraries -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg"
+            alt="NumPy"
+          />
+          <h3>NumPy • Pandas • Matplotlib</h3>
+          <p>Data preprocessing, analysis, and visualization.</p>
+        </div>
+
+        <!-- Cyber Security -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="400">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png"
+            alt="Cyber Security"
+          />
+          <h3>Cyber Security</h3>
+          <p>
+            Network security analysis and web application vulnerability testing.
+          </p>
+        </div>
+
+        <!-- Security Tools -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="500">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png"
+            alt="Security Tools"
+          />
+          <h3>Security Tools</h3>
+          <p>Wireshark, Burp Suite, Nmap, Metasploit, Nikto.</p>
+        </div>
+
+        <!-- AWS Cloud -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="600">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
+            alt="AWS"
+          />
+          <h3>AWS Cloud</h3>
+          <p>EC2, S3, Lambda, EKS, IAM, CloudWatch.</p>
+        </div>
+
+        <!-- DevOps Tools -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="700">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+            alt="DevOps Tools"
+          />
+          <h3>DevOps Tools</h3>
+          <p>Docker, Kubernetes, GitHub Actions, Terraform, Ansible.</p>
+        </div>
+
+        <!-- Databases & Monitoring -->
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="800">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+            alt="MySQL"
+          />
+          <h3>Databases & Monitoring</h3>
+          <p>MySQL, Grafana, CloudWatch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" data-aos="fade-up">
+      <h2>Experience</h2>
+
+      <div class="experience-item" data-aos="fade-right" data-aos-delay="200">
+        <h3>Cyber Security Analyst Intern – Securium Solutions Pvt. Ltd.</h3>
+        <p class="date">Nov 2024 – Jan 2025</p>
+
+        <p>
+          Worked as a Cyber Security Analyst Intern, focusing on real-world
+          security assessment tasks including network traffic analysis,
+          vulnerability assessment, and web application security testing.
+        </p>
+
+        <p>
+          Analyzed network traffic using <strong>Wireshark</strong> to identify
+          anomalies and potential security threats, achieving high accuracy in
+          detection. Performed web application security testing using
+          <strong>Burp Suite</strong> to identify vulnerabilities such as
+          <strong>SQL Injection</strong> and
+          <strong>Cross-Site Scripting (XSS)</strong>.
+        </p>
+
+        <p>
+          Conducted vulnerability scanning using <strong>Nikto</strong> to
+          detect outdated software and security misconfigurations. Prepared
+          detailed security assessment reports with actionable remediation
+          steps, and contributed research-based lab content aligned with
+          industry and academic security standards.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2 data-aos="fade-up">Projects</h2>
+
+      <!-- DevOps Project -->
+      <div class="project-box" data-aos="fade-up" data-aos-delay="200">
+        <h3>☁️ AWS EKS CI/CD Pipeline</h3>
+        <p>
+          Built an end-to-end CI/CD pipeline using GitHub Actions to automate
+          the build, test, and deployment of containerized applications. Docker
+          images were created and pushed to Docker Hub to ensure consistent and
+          portable deployments.
+        </p>
+        <p>
+          Deployed and managed applications on AWS EKS using Kubernetes
+          Deployments, Services, and Pods. Integrated AWS services such as EC2,
+          IAM, and CloudWatch to achieve scalability, high availability, and
+          secure access control in a production-ready environment.
+        </p>
+        <p>
+          <strong>Technologies:</strong> AWS (EC2, EKS, IAM, CloudWatch),
+          Docker, Kubernetes, GitHub Actions
+        </p>
+      </div>
+
+      <!-- FRIDAY AI Assistant -->
+      <div class="project-box" data-aos="fade-up" data-aos-delay="300">
+        <h3>🤖 FRIDAY – Desktop AI Assistant</h3>
+        <p>
+          Developed a personal desktop AI assistant using Python that performs
+          task automation through voice commands. The system handles speech
+          recognition, natural language processing, and executes actions such as
+          opening applications, web searches, and fetching real-time
+          information.
+        </p>
+        <p>
+          Designed a modular architecture for easy feature expansion and
+          containerized the complete application using Docker, enabling seamless
+          deployment across different systems.
+        </p>
+        <p>
+          <strong>Technologies:</strong> Python, NLP, Speech Recognition, Task
+          Automation, Docker
+        </p>
+      </div>
+
+      <!-- Machine Learning Project -->
+      <div class="project-box" data-aos="fade-up" data-aos-delay="400">
+        <h3>📊 Twitter Sentiment Analysis</h3>
+        <p>
+          Built a machine learning-based sentiment analysis system to classify
+          tweets as positive, negative, or neutral. Performed extensive text
+          preprocessing, feature extraction, and dataset cleaning to improve
+          model performance.
+        </p>
+        <p>
+          Trained and evaluated a Logistic Regression model and visualized
+          sentiment trends to gain meaningful insights from large-scale textual
+          data.
+        </p>
+        <p>
+          <strong>Technologies:</strong> Python, Pandas, NumPy, Scikit-learn,
+          TF-IDF, Matplotlib
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" data-aos="fade-up">
+      <h2>Contact Me</h2>
+      <div class="contact-container">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:sumitraj0157@gmail.com" target="_blank"
+            >sumitraj0157@gmail.com</a
+          >
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Bhopal, Madhya Pradesh, India</p>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-linkedin"></i>
+          <a
+            href="https://www.linkedin.com/in/sumit-raj-ss8930/"
+            target="_blank"
+            >LinkedIn Profile</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn">&#8593;</button>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2025 Sumit Raj | Thank you for your time and interest.
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".nav-links li a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 100;
+          if (scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>
